@@ -588,6 +588,15 @@
           form.manufacturer = params.product.manufacturer ?? "";
           form.modelNumber = params.product.modelNumber ?? "";
 
+          // Preserve the scanned barcode — providers return it but it was dropped
+          // here, keeping only the looked-up title. Appended so it stays searchable.
+          if (params.product.barcode) {
+            const barcodeLine = t("components.entity.create_modal.barcode_line", {
+              barcode: params.product.barcode,
+            });
+            form.description = form.description ? `${form.description}\n\n${barcodeLine}` : barcodeLine;
+          }
+
           if (params.product.imageURL) {
             appendPhotos([
               {

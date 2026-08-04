@@ -119,6 +119,7 @@
         },
         "entity": {
             "create_modal": {
+                "barcode_line": "Barcode: {barcode}",
                 "clear_template": "Clear Template",
                 "delete_photo": "Delete photo",
                 "entity_description": "{type} Description",
