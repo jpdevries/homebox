@@ -181,6 +181,7 @@
                 "placeholder": "Select a type…"
             },
             "create_modal": {
+                "barcode_line": "Barcode: {barcode}",
                 "entity_name": "{type} Name",
                 "entity_quantity": "{type} Quantity",
                 "entity_description": "{type} Description",
