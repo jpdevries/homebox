@@ -2,6 +2,8 @@ package main
 
 import (
 	"net"
+	"os"
+	"path/filepath"
 	"testing"
 
 	"github.com/stretchr/testify/assert"
@@ -78,7 +80,12 @@ func TestActivationListenerEmptyHostYieldsNoListener(t *testing.T) {
 // A unix socket address is a genuine activation mode and must still produce a
 // listener for the server to Serve.
 func TestActivationListenerReturnsUnixSocket(t *testing.T) {
-	sock := t.TempDir() + "/homebox.sock"
+	// Not t.TempDir(): it embeds the test name, which on macOS pushes the socket
+	// path past the 104-byte limit and makes bind fail.
+	dir, err := os.MkdirTemp("", "hb")
+	require.NoError(t, err)
+	t.Cleanup(func() { _ = os.RemoveAll(dir) })
+	sock := filepath.Join(dir, "homebox.sock")
 
 	listener, err := activationListener("unix?path=" + sock + "&remove_existing=true")
 	require.NoError(t, err)
